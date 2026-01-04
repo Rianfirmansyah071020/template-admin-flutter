@@ -1,5 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:templateadmin/library/app_color.dart';
 
 class ContainerGrafik extends StatelessWidget {
@@ -58,8 +59,70 @@ class ContainerGrafik extends StatelessWidget {
                       fontSize: 12,
                     ),
                   ),
+                  PieChartSectionData(
+                    value: 20,
+                    title: '15%',
+                    color: Colors.blue,
+                    radius: 40,
+                    titleStyle: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                    ),
+                  ),
                 ],
               ),
+            ),
+          ),
+          // deskripsi
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                ListTile(
+                  leading: FaIcon(
+                    FontAwesomeIcons.circleXmark,
+                    color: Colors.red,
+                  ),
+                  title: Text("Cancelled"),
+                  trailing: Text(
+                    "15 %",
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                ),
+                ListTile(
+                  leading: FaIcon(
+                    FontAwesomeIcons.moneyBill,
+                    color: Colors.orange,
+                  ),
+                  title: Text("Revenue"),
+                  trailing: Text(
+                    "25 %",
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                ),
+                ListTile(
+                  leading: FaIcon(
+                    FontAwesomeIcons.chartLine,
+                    color: Colors.blue,
+                  ),
+                  title: Text("Visitors"),
+                  trailing: Text(
+                    "15 %",
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                ),
+                ListTile(
+                  leading: FaIcon(
+                    FontAwesomeIcons.circleCheck,
+                    color: Colors.greenAccent,
+                  ),
+                  title: Text("Completed"),
+                  trailing: Text(
+                    "60 %",
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

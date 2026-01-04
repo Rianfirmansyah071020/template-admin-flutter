@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:templateadmin/contents/dashboard/components/CardDashboardModel.dart';
 import 'package:templateadmin/contents/dashboard/components/containerGrafik.dart';
+import 'package:templateadmin/contents/dashboard/components/containerLIstMessage.dart';
 import 'package:templateadmin/contents/dashboard/components/containerListOrder.dart';
+import 'package:templateadmin/contents/dashboard/components/listMessage.dart';
 import 'package:templateadmin/contents/dashboard/components/listOrderTransaksi.dart';
 import 'package:templateadmin/contents/dashboard/components/menuCardDashboard.dart';
 import 'package:templateadmin/library/app_color.dart';
@@ -140,6 +142,129 @@ class _DashboardViewState extends State<DashboardView> {
     ),
   ];
 
+  final List<Widget> messageList = [
+    ListMessage(
+      title: "Rian Firmansyah",
+      subtitle: "Saya mau beli produk ini",
+      trailing: "2 jam yang lalu",
+      color: Colors.yellow,
+    ),
+    ListMessage(
+      title: "Andi Pratama",
+      subtitle: "Apakah stok masih tersedia?",
+      trailing: "3 jam yang lalu",
+      color: Colors.green,
+    ),
+    ListMessage(
+      title: "Siti Aisyah",
+      subtitle: "Bisa kirim hari ini?",
+      trailing: "5 jam yang lalu",
+      color: Colors.blue,
+    ),
+    ListMessage(
+      title: "Budi Santoso",
+      subtitle: "Harga bisa nego?",
+      trailing: "Kemarin",
+      color: Colors.orange,
+    ),
+    ListMessage(
+      title: "Dewi Lestari",
+      subtitle: "Saya sudah transfer ya",
+      trailing: "Kemarin",
+      color: Colors.green,
+    ),
+    ListMessage(
+      title: "Agus Salim",
+      subtitle: "Mohon update status pesanan",
+      trailing: "2 hari lalu",
+      color: Colors.red,
+    ),
+    ListMessage(
+      title: "Nina Kurnia",
+      subtitle: "Barang sudah sampai, terima kasih",
+      trailing: "2 hari lalu",
+      color: Colors.green,
+    ),
+    ListMessage(
+      title: "Fajar Nugroho",
+      subtitle: "Bisa COD?",
+      trailing: "3 hari lalu",
+      color: Colors.purple,
+    ),
+    ListMessage(
+      title: "Putri Maharani",
+      subtitle: "Saya mau order ulang",
+      trailing: "3 hari lalu",
+      color: Colors.blue,
+    ),
+    ListMessage(
+      title: "Rizky Ananda",
+      subtitle: "Ada diskon tidak?",
+      trailing: "4 hari lalu",
+      color: Colors.orange,
+    ),
+    ListMessage(
+      title: "Yoga Prasetyo",
+      subtitle: "Tolong kirim invoice",
+      trailing: "4 hari lalu",
+      color: Colors.teal,
+    ),
+    ListMessage(
+      title: "Intan Permata",
+      subtitle: "Produk rusak saat diterima",
+      trailing: "5 hari lalu",
+      color: Colors.red,
+    ),
+    ListMessage(
+      title: "Ahmad Fauzi",
+      subtitle: "Apakah bisa refund?",
+      trailing: "5 hari lalu",
+      color: Colors.redAccent,
+    ),
+    ListMessage(
+      title: "Lia Wulandari",
+      subtitle: "Terima kasih pelayanannya",
+      trailing: "6 hari lalu",
+      color: Colors.green,
+    ),
+    ListMessage(
+      title: "Dimas Saputra",
+      subtitle: "Resi pengiriman belum update",
+      trailing: "6 hari lalu",
+      color: Colors.orange,
+    ),
+    ListMessage(
+      title: "Rina Oktaviani",
+      subtitle: "Saya ingin ganti alamat",
+      trailing: "1 minggu lalu",
+      color: Colors.blueGrey,
+    ),
+    ListMessage(
+      title: "Bayu Setiawan",
+      subtitle: "Pesanan saya sudah diproses?",
+      trailing: "1 minggu lalu",
+      color: Colors.amber,
+    ),
+    ListMessage(
+      title: "Melati Putri",
+      subtitle: "Barang sesuai deskripsi 👍",
+      trailing: "1 minggu lalu",
+      color: Colors.green,
+    ),
+    ListMessage(
+      title: "Arif Rahman",
+      subtitle: "Saya ingin membatalkan pesanan",
+      trailing: "1 minggu lalu",
+      color: Colors.red,
+    ),
+    ListMessage(
+      title: "Salsa Ramadhani",
+      subtitle: "Admin fast response, mantap",
+      trailing: "2 minggu lalu",
+      color: Colors.teal,
+    ),
+  ];
+
   final List<DashboardCardModel> dashboardCards = [
     DashboardCardModel(
       title: 'Users',
@@ -230,6 +355,8 @@ class _DashboardViewState extends State<DashboardView> {
                     children: [
                       ContainerListOrder(orderList: orderList),
                       SizedBox(height: 20),
+                      ContainerListMessage(messageList: messageList),
+                      SizedBox(height: 20),
                       ContainerGrafik(),
                     ],
                   )
@@ -242,7 +369,12 @@ class _DashboardViewState extends State<DashboardView> {
                         child: ContainerListOrder(orderList: orderList),
                       ),
                       SizedBox(width: 20),
-                      Expanded(flex: 2, child: ContainerGrafik()),
+                      Expanded(
+                        flex: 2,
+                        child: ContainerListMessage(messageList: messageList),
+                      ),
+                      SizedBox(width: 20),
+                      Expanded(flex: 1, child: ContainerGrafik()),
                     ],
                   ),
           ],

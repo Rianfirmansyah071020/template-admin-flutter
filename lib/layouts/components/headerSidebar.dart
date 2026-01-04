@@ -17,12 +17,12 @@ class HeaderSidebar extends StatelessWidget {
           children: [
             Expanded(
               flex: 1,
-              child: CircleAvatar(
-                radius: 22,
-                backgroundColor: AppColor.textPrimary,
-                child: const Icon(
-                  FontAwesomeIcons.user,
-                  color: AppColor.background,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: CircleAvatar(
+                  radius: 22,
+                  backgroundColor: AppColor.textPrimary,
+                  backgroundImage: AssetImage("assets/images/avatars/boy.png"),
                 ),
               ),
             ),

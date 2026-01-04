@@ -42,15 +42,24 @@ class MenuCardDashboard extends StatelessWidget {
                   children: [
                     Icon(card.icon, color: Colors.white, size: 30),
                     const Spacer(),
-                    IconButton(
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
-                      icon: const FaIcon(
-                        FontAwesomeIcons.eye,
-                        color: Colors.white,
-                        size: 16,
-                      ),
-                      onPressed: () {},
+                    PopupMenuButton(
+                      itemBuilder: (context) => [
+                        const PopupMenuItem(
+                          child: Row(
+                            children: [
+                              FaIcon(
+                                FontAwesomeIcons.infoCircle,
+                                color: Colors.white,
+                              ),
+                              SizedBox(width: 8),
+                              Text(
+                                "More",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),

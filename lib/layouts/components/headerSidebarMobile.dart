@@ -20,10 +20,7 @@ class HeaderSidebarMobile extends StatelessWidget {
               child: CircleAvatar(
                 radius: 22,
                 backgroundColor: AppColor.textPrimary,
-                child: const Icon(
-                  FontAwesomeIcons.user,
-                  color: AppColor.background,
-                ),
+                backgroundImage: AssetImage("assets/images/avatars/boy.png"),
               ),
             ),
           ],

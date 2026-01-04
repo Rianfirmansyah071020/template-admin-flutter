@@ -6,7 +6,10 @@ import 'package:templateadmin/layouts/components/headerSidebar.dart';
 import 'package:templateadmin/layouts/components/headerSidebarMobile.dart';
 import 'package:templateadmin/layouts/components/listMenu.dart';
 import 'package:templateadmin/layouts/components/listMenuMobile.dart';
+import 'package:templateadmin/layouts/components/pages.dart';
 import 'package:templateadmin/layouts/components/searchProfilUser.dart';
+import 'package:templateadmin/layouts/components/sidebar.dart';
+import 'package:templateadmin/layouts/components/sidebarMobile.dart';
 
 import 'package:templateadmin/library/app_color.dart';
 import 'package:templateadmin/library/reponsive.dart';
@@ -27,8 +30,7 @@ class MainLayout extends StatelessWidget {
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
     int currentIndex = 0;
-    final List<Widget> pages = const [DashboardView()];
-
+    final pages = Pages.pages;
     return Scaffold(
       drawer: DrawerSidebar(),
       body: SafeArea(
@@ -41,41 +43,7 @@ class MainLayout extends StatelessWidget {
                 child: Container(
                   height: double.infinity,
                   color: AppColor.background,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        // Sidebar header
-                        HeaderSidebar(),
-                        // Sidebar content
-                        ListMenu(
-                          title: 'Dashboard',
-                          icon: FontAwesomeIcons.home,
-                          onTap: () {
-                            // Navigasi atau logika dashboard
-                            debugPrint('Dashboard clicked');
-                          },
-                        ),
-
-                        ListMenu(
-                          title: 'Pengguna',
-                          icon: FontAwesomeIcons.user,
-                          onTap: () {
-                            // Navigasi atau logika pengguna
-                            debugPrint('Pengguna clicked');
-                          },
-                        ),
-
-                        ListMenu(
-                          title: 'Transaksi',
-                          icon: FontAwesomeIcons.cartShopping,
-                          onTap: () {
-                            // Navigasi atau logika Transaksi
-                            debugPrint('Transaksi clicked');
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
+                  child: SingleChildScrollView(child: Sidebar()),
                 ),
               ),
             if (sidebarFlex <= 1 && sidebarFlex > 0)
@@ -83,37 +51,7 @@ class MainLayout extends StatelessWidget {
                 height: double.infinity,
                 color: AppColor.background,
                 width: 70,
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      // Sidebar header
-                      HeaderSidebarMobile(),
-                      // Sidebar content
-                      ListMenuMobil(
-                        icon: FontAwesomeIcons.home,
-                        onTap: () {
-                          // Navigasi atau logika dashboard
-                          debugPrint('Dashboard clicked');
-                        },
-                      ),
-                      ListMenuMobil(
-                        icon: FontAwesomeIcons.user,
-                        onTap: () {
-                          // Navigasi atau logika pengguna
-                          debugPrint('Pengguna clicked');
-                        },
-                      ),
-
-                      ListMenuMobil(
-                        icon: FontAwesomeIcons.cartShopping,
-                        onTap: () {
-                          // Navigasi atau logika Transaksi
-                          debugPrint('Transaksi clicked');
-                        },
-                      ),
-                    ],
-                  ),
-                ),
+                child: SingleChildScrollView(child: SidebarMobile()),
               ),
 
             // Main content
